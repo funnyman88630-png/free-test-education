@@ -1,0 +1,856 @@
+﻿<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <!-- FAST CDN + STATIC JSON + INDEXEDDB + ANTI-COPY BUILD -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" viewport-fit=cover>
+  <meta name="theme-color" content="#0f172a">
+  <title>Free Test Education | Online Mock Test</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]']] },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    body, .no-copy {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+    img {
+      -webkit-user-drag: none;
+      pointer-events: none;
+    }
+    .option-card:has(input:checked) { border-color:#2563eb; background:#eff6ff; }
+    button:disabled { opacity:.5; cursor:not-allowed; }
+    .question-structured { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .matching-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:.5rem; }
+    .matching-cell { min-width:0; border:1px solid #e2e8f0; border-radius:.65rem; padding:.65rem; background:#f8fafc; overflow-wrap:anywhere; white-space:pre-wrap; }
+    .matching-head { font-weight:800; color:#1e40af; background:#eff6ff; }
+    .statement-item { border:1px solid #e2e8f0; border-radius:.65rem; padding:.7rem; background:#f8fafc; white-space:pre-wrap; overflow-wrap:anywhere; }
+    @media (max-width:480px) { .matching-grid { gap:.35rem; } .matching-cell { padding:.5rem; font-size:.9rem; } }
+
+    /* Result & Review Alignment Fix */
+    #result-screen, #answer-review, #answer-review > article {
+      max-width: 100%;
+      overflow-x: hidden;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    #answer-review mjx-container {
+      max-width: 100% !important;
+      overflow-x: auto;
+    }
+
+    /* Added: Professional Catalog & Set Card Styling */
+    .catalog-card-lavender { background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%); border: 1.5px solid #c4b5fd; }
+    .catalog-card-peach { background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); border: 1.5px solid #fdba74; }
+    .catalog-card-mint { background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border: 1.5px solid #86efac; }
+    .catalog-card-sky { background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border: 1.5px solid #7dd3fc; }
+    .catalog-icon-badge { width: 46px; height: 46px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0; background: #ffffff; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08); }
+    .set-row-card { border: 1.5px solid #bae6fd; background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }
+    .set-action-pill { border: 1.5px solid #cbd5e1; background: #ffffff; border-radius: 10px; padding: 6px 12px; font-weight: 700; font-size: 0.78rem; color: #0f172a; display: inline-flex; align-items: center; gap: 6px; }
+  </style>
+<style>html,body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);box-sizing:border-box;}</style>
+</head>
+<body class="min-h-screen overflow-x-hidden bg-slate-100 text-slate-800 no-copy">
+  <main class="mx-auto w-full max-w-3xl overflow-x-hidden p-3 sm:p-6">
+    <header id="app-header" class="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white p-4 shadow-sm">
+      <div><h1 class="text-xl font-extrabold">Free Test Education</h1><p class="text-xs text-slate-500">Free Online Mock Test</p></div>
+      <div class="flex items-center gap-2">
+        <a href="https://whatsapp.com/channel/0029VbDhZFYHVvTf3SwpJI1E" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-emerald-600 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-700">ðŸ“¢ Join WhatsApp</a>
+      </div>
+    </header>
+
+    <section id="home-screen" class="relative rounded-2xl bg-white p-5 shadow-sm sm:p-7">
+      <div class="mb-6 text-center">
+        <h2 class="text-2xl font-extrabold">à¤…à¤ªà¤¨à¤¾ Mock Test à¤šà¥à¤¨à¥‡à¤‚</h2>
+        <p class="mt-1 text-sm text-slate-500">Exam / Category à¤šà¥à¤¨à¥‡à¤‚ à¤”à¤° à¤‰à¤¸à¤•à¥‡ à¤…à¤‚à¤¦à¤° à¤…à¤ªà¤¨à¤¾ Set à¤¶à¥à¤°à¥‚ à¤•à¤°à¥‡à¤‚à¥¤</p>
+      </div>
+      <div class="mb-3 flex items-center justify-between gap-2">
+        <h3 id="catalog-heading" class="font-bold">â˜… Practice Set</h3>
+        <button id="refresh-btn" class="text-sm font-semibold text-blue-600">â†» Refresh</button>
+      </div>
+      <div id="exam-list" class="space-y-3"><p class="rounded-xl bg-slate-50 p-4 text-center text-sm text-slate-500">à¤ªà¤°à¥€à¤•à¥à¤·à¤¾ à¤¸à¥‚à¤šà¥€ à¤²à¥‹à¤¡ à¤¹à¥‹ à¤°à¤¹à¥€ à¤¹à¥ˆ...</p></div>
+      <p id="home-error" class="mt-3 hidden text-sm text-red-600"></p>
+    </section>
+
+    <section id="quiz-screen" class="hidden space-y-4">
+      <div class="rounded-xl bg-white p-4 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div><p id="quiz-title" class="font-bold"></p><p id="quiz-subtitle" class="text-xs text-slate-500"></p></div>
+          <div class="flex items-center gap-2"><p id="progress-label" class="text-sm font-bold text-blue-700"></p><div id="timer-wrap" class="hidden rounded-lg bg-red-50 px-3 py-2 text-sm font-bold text-red-600"><span id="timer">10:00</span></div></div>
+        </div>
+        <div class="mt-3 h-2 overflow-hidden rounded-full bg-slate-100"><div id="progress-bar" class="h-full rounded-full bg-blue-600" style="width:0%"></div></div>
+      </div>
+      <div id="question-card" class="rounded-2xl bg-white p-5 shadow-sm sm:p-7"></div>
+      <div class="flex w-full items-center justify-between gap-2">
+        <button id="prev-btn" class="shrink-0 whitespace-nowrap rounded-xl bg-slate-200 px-3 py-2.5 text-xs font-semibold hover:bg-slate-300 sm:px-5 sm:py-3 sm:text-sm">â† Previous</button>
+        <button id="submit-btn" class="min-w-0 flex-1 whitespace-nowrap rounded-xl bg-red-600 px-2.5 py-2.5 text-xs font-bold text-white hover:bg-red-700 sm:max-w-[180px] sm:px-4 sm:py-3 sm:text-sm">âœ“ Submit Test</button>
+        <button id="next-btn" class="shrink-0 whitespace-nowrap rounded-xl bg-blue-600 px-3 py-2.5 text-xs font-semibold text-white hover:bg-blue-700 sm:px-5 sm:py-3 sm:text-sm">Next â†’</button>
+      </div>
+    </section>
+
+    <section id="result-screen" class="hidden w-full max-w-full overflow-x-hidden rounded-2xl bg-white p-4 shadow-sm sm:p-7">
+      <div class="text-center">
+        <div class="text-4xl">ðŸŽ‰</div><h2 class="mt-2 text-2xl font-extrabold">Test à¤ªà¥‚à¤°à¤¾ à¤¹à¥à¤†!</h2>
+        <p id="result-student" class="mt-1 text-sm text-slate-500"></p>
+        <div id="score-card" class="my-5 rounded-2xl bg-blue-50 p-5 text-3xl font-extrabold text-blue-700"></div>
+        <p id="rank-line" class="mb-5 text-sm font-semibold text-slate-700"></p>
+        <div class="flex flex-col justify-center gap-3 sm:flex-row"><button id="share-btn" class="rounded-xl bg-green-600 px-5 py-3 font-bold text-white hover:bg-green-700">ðŸ“± WhatsApp à¤ªà¤° Score à¤¶à¥‡à¤¯à¤° à¤•à¤°à¥‡à¤‚</button></div>
+      </div>
+      <div class="mt-7 w-full max-w-full"><h3 class="mb-3 text-lg font-bold">à¤‰à¤¤à¥à¤¤à¤° à¤”à¤° Explanation</h3><div id="answer-review" class="w-full max-w-full space-y-3"></div></div>
+      <button id="retry-btn" class="mt-6 w-full rounded-xl bg-blue-600 px-5 py-3 font-bold text-white hover:bg-blue-700">â†» Retry Test</button>
+      <button id="restart-btn" class="mt-3 w-full rounded-xl bg-slate-800 px-5 py-3 font-bold text-white hover:bg-slate-900">â† à¤µà¤¾à¤ªà¤¸ à¤ªà¤°à¥€à¤•à¥à¤·à¤¾ à¤¸à¥‚à¤šà¥€ à¤ªà¤° à¤œà¤¾à¤à¤</button>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener("contextmenu", (e) => e.preventDefault());
+    document.addEventListener("copy", (e) => e.preventDefault());
+    document.addEventListener("cut", (e) => e.preventDefault());
+    document.addEventListener("selectstart", (e) => {
+      if (!["INPUT", "TEXTAREA"].includes(e.target?.tagName)) e.preventDefault();
+    });
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && ["c", "x", "a", "u", "s", "p"].includes(e.key.toLowerCase())) {
+        e.preventDefault();
+      }
+    });
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import {
+      getFirestore, initializeFirestore, persistentLocalCache,
+      persistentMultipleTabManager, doc, getDocFromCache, getDocFromServer
+    } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDIEzprswjjWU6ZqMHFkxNV27vZb1pyN7U",
+      authDomain: "online-mock-test-45bc0.firebaseapp.com",
+      projectId: "online-mock-test-45bc0",
+      storageBucket: "online-mock-test-45bc0.appspot.com",
+      messagingSenderId: "920402481093",
+      appId: "1:920402481093:web:6060437a9da681829245ac"
+    };
+
+    const STATIC_DATA_BASE_URL = "./data";
+    const CDN_BASE_URL = "https://sparkling-night-b2f0.funnyman88630.workers.dev";
+    const WHATSAPP_CHANNEL = "https://whatsapp.com/channel/0029VbDhZFYHVvTf3SwpJI1E";
+    const DEFAULT_DURATION_MINUTES = 10, DEFAULT_MARKS = 1, DEFAULT_NEGATIVE_MARKS = 0;
+    const CATALOG_TTL_MS = 5 * 60 * 1000;
+
+    const app = initializeApp(firebaseConfig);
+    let db;
+    try {
+      db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) });
+    } catch (e) {
+      console.warn("Persistent Firestore cache unavailable:", e);
+      db = getFirestore(app);
+    }
+
+    const FIRESTORE_API_BASE = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents`;
+    const CATALOG_COLLECTION = "exam_catalog", CATALOG_DOCUMENT_ID = "all_sets";
+
+    async function fetchWithTimeout(url, timeoutMs = 7000, useCache = "default") {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const response = await fetch(url, {
+          method: "GET",
+          headers: { "Accept": "application/json" },
+          cache: useCache,
+          signal: controller.signal
+        });
+        if (!response.ok) {
+          let detail = "";
+          try { const body = await response.json(); detail = body?.error?.message ? `: ${body.error.message}` : ""; } catch (_) {}
+          throw new Error(`à¤¡à¥‡à¤Ÿà¤¾ à¤²à¥‹à¤¡ à¤¨à¤¹à¥€à¤‚ à¤¹à¥à¤† (${response.status})${detail}`);
+        }
+        return await response.json();
+      } finally { clearTimeout(timer); }
+    }
+
+    async function fetchFirestoreDocumentRest(collectionName, documentId, timeoutMs = 5000) {
+      const url = `${FIRESTORE_API_BASE}/${encodeURIComponent(collectionName)}/${encodeURIComponent(documentId)}?key=${encodeURIComponent(firebaseConfig.apiKey)}`;
+      return fetchWithTimeout(url, timeoutMs, "no-store");
+    }
+
+    function firestoreRestValueToJS(value) {
+      if (!value) return null;
+      if ("stringValue" in value) return value.stringValue;
+      if ("integerValue" in value) return Number(value.integerValue);
+      if ("doubleValue" in value) return Number(value.doubleValue);
+      if ("booleanValue" in value) return value.booleanValue;
+      if ("timestampValue" in value) return value.timestampValue;
+      if ("nullValue" in value) return null;
+      if ("arrayValue" in value) return (value.arrayValue.values || []).map(firestoreRestValueToJS);
+      if ("mapValue" in value) return Object.fromEntries(Object.entries(value.mapValue.fields || {}).map(([k,v]) => [k, firestoreRestValueToJS(v)]));
+      return null;
+    }
+    function firestoreRestFieldsToJS(fields) {
+      return Object.fromEntries(Object.entries(fields || {}).map(([k,v]) => [k, firestoreRestValueToJS(v)]));
+    }
+
+    async function getFreshFirestoreData(collectionName, documentId, timeoutMs = 7000, forceFresh = false) {
+      const isCatalog = collectionName === CATALOG_COLLECTION && documentId === CATALOG_DOCUMENT_ID;
+      const isQuestion = collectionName === "exam_sets";
+      const isAnswerKey = collectionName === "exam_answer_keys";
+      if (isCatalog || isQuestion || isAnswerKey) {
+        const staticPath = isCatalog
+          ? `${STATIC_DATA_BASE_URL}/catalog.json`
+          : isQuestion
+            ? `${STATIC_DATA_BASE_URL}/questions/${encodeURIComponent(documentId)}.json`
+            : `${STATIC_DATA_BASE_URL}/answer-keys/${encodeURIComponent(documentId)}.json`;
+
+        try {
+          const staticData = await fetchWithTimeout(staticPath, timeoutMs, forceFresh ? "no-store" : "default");
+          const hasExpectedShape =
+            (isCatalog && (Array.isArray(staticData?.sets) || typeof staticData?.sets === "string")) ||
+            (isQuestion && (Array.isArray(staticData?.questions) || typeof staticData?.questions === "string")) ||
+            (isAnswerKey && (Array.isArray(staticData?.answerKeys) || typeof staticData?.answerKeys === "string"));
+          if (staticData && typeof staticData === "object" && hasExpectedShape) return staticData;
+        } catch (staticError) {
+          console.info("Static JSON not used, trying Worker CDN:", staticError);
+        }
+
+        try {
+          const path = isCatalog
+            ? "/catalog"
+            : isQuestion
+              ? `/questions/${encodeURIComponent(documentId)}`
+              : `/answer-keys/${encodeURIComponent(documentId)}`;
+          const data = await fetchWithTimeout(`${CDN_BASE_URL}${path}`, timeoutMs, forceFresh ? "no-store" : "default");
+          const hasExpectedShape =
+            (isCatalog && (Array.isArray(data?.sets) || typeof data?.sets === "string")) ||
+            (isQuestion && (Array.isArray(data?.questions) || typeof data?.questions === "string")) ||
+            (isAnswerKey && (Array.isArray(data?.answerKeys) || typeof data?.answerKeys === "string"));
+          if (data && typeof data === "object" && hasExpectedShape) return data;
+          throw new Error("CDN à¤¸à¥‡ à¤¸à¤¹à¥€ à¤¡à¥‡à¤Ÿà¤¾ à¤¨à¤¹à¥€à¤‚ à¤®à¤¿à¤²à¤¾à¥¤");
+        } catch (cdnError) {
+          console.warn("Cloudflare CDN unavailable; falling back to Firestore:", cdnError);
+        }
+      }
+      try {
+        const restDoc = await fetchFirestoreDocumentRest(collectionName, documentId, Math.min(timeoutMs, 5000));
+        return firestoreRestFieldsToJS(restDoc.fields || {});
+      } catch (restError) {
+        try {
+          const snapshot = await getDocFromServer(doc(db, collectionName, documentId));
+          if (snapshot.exists()) return snapshot.data() || {};
+        } catch (_) {}
+        try {
+          const cachedSnap = await getDocFromCache(doc(db, collectionName, documentId));
+          if (cachedSnap.exists()) return cachedSnap.data() || {};
+        } catch (_) {}
+        throw restError;
+      }
+    }
+
+    const $ = id => document.getElementById(id);
+    let examSets = [], questions = [], answerKeys = [], selectedAnswers = {};
+    let currentIndex = 0, currentExam = null, timerInterval = null, secondsLeft = 0;
+    let submitted = false, finalScore = 0, rankNumber = null;
+    const studentName = "à¤…à¤¤à¤¿à¤¥à¤¿";
+    let currentMarks = DEFAULT_MARKS, currentNegativeMarks = DEFAULT_NEGATIVE_MARKS;
+    const HISTORY_PREFIX = "FTE_TEST_HISTORY_V1_", ANSWER_CACHE_PREFIX = "FTE_ANSWER_CACHE_V1_";
+    const EXAM_CACHE_KEY = "FTE_EXAM_SETS_CACHE_V1", EXAM_CACHE_TS_KEY = "FTE_EXAM_SETS_TS_V1", ACTIVE_TEST_KEY = "FTE_ACTIVE_TEST_V1";
+    const IDB_NAME = "FTE_LOCAL_TEST_CACHE_V2", IDB_STORE = "questionBundles";
+    let testEndsAt = 0, activeTestSaveTimer = null, examListLoading = false, startingTest = false;
+    let answerKeyPrefetchPromise = null, answerKeyPrefetchExamId = "";
+    let selectedCatalogExam = null;
+
+    function openQuestionDB() {
+      return new Promise((resolve, reject) => {
+        if (!("indexedDB" in window)) return reject(new Error("IndexedDB à¤‰à¤ªà¤²à¤¬à¥à¤§ à¤¨à¤¹à¥€à¤‚ à¤¹à¥ˆ"));
+        const request = indexedDB.open(IDB_NAME, 1);
+        request.onupgradeneeded = () => {
+          const database = request.result;
+          if (!database.objectStoreNames.contains(IDB_STORE)) database.createObjectStore(IDB_STORE, { keyPath: "examId" });
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error || new Error("IndexedDB open failed"));
+      });
+    }
+    async function idbGet(examId) {
+      const database = await openQuestionDB();
+      return new Promise((resolve, reject) => {
+        const tx = database.transaction(IDB_STORE, "readonly");
+        const request = tx.objectStore(IDB_STORE).get(String(examId));
+        request.onsuccess = () => { resolve(request.result || null); database.close(); };
+        request.onerror = () => { reject(request.error); database.close(); };
+      });
+    }
+    async function idbPut(record) {
+      const database = await openQuestionDB();
+      return new Promise((resolve, reject) => {
+        const tx = database.transaction(IDB_STORE, "readwrite");
+        tx.objectStore(IDB_STORE).put(record);
+        tx.oncomplete = () => { resolve(true); database.close(); };
+        tx.onabort = () => { reject(tx.error || new Error("IndexedDB write aborted")); database.close(); };
+      });
+    }
+
+    function safeReadJSON(key, fallback = null) {
+      try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+      catch (e) { console.warn("Local cache read error:", e); return fallback; }
+    }
+    function safeWriteJSON(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+      catch (e) { console.warn("Local cache write error:", e); return false; }
+    }
+    function answerCacheKey(examId) { return ANSWER_CACHE_PREFIX + String(examId || ""); }
+    function parseDurationMinutes(value, fallback = DEFAULT_DURATION_MINUTES) {
+      if (typeof value === "number" && Number.isFinite(value) && value > 0) return value;
+      const match = String(value ?? "").trim().match(/^\d+(?:\.\d+)?$/);
+      if (!match) return fallback;
+      const n = Number(match[0]); return Number.isFinite(n) && n > 0 ? n : fallback;
+    }
+    function parseScoreValue(value, fallback) { const n = Number(value); return Number.isFinite(n) && n >= 0 ? n : fallback; }
+
+    async function saveQuestionCache(examId, data) {
+      const record = { examId: String(examId), savedAt: Date.now(), questions: data.questions, duration: data.duration, marks: data.marks, negativeMarks: data.negativeMarks, updatedAt: data.updatedAt || "" };
+      try { await idbPut(record); return true; }
+      catch (e) {
+        console.warn("IndexedDB save failed; using localStorage fallback:", e);
+        return safeWriteJSON("FTE_QUESTION_CACHE_V1_" + String(examId), record);
+      }
+    }
+    async function getQuestionCache(examId) {
+      try {
+        const record = await idbGet(examId);
+        if (record && Array.isArray(record.questions) && record.questions.length) return record;
+      } catch (e) { console.warn("IndexedDB read failed:", e); }
+      const legacy = safeReadJSON("FTE_QUESTION_CACHE_V1_" + String(examId));
+      if (legacy && Array.isArray(legacy.questions) && legacy.questions.length) {
+        await saveQuestionCache(examId, legacy);
+        return legacy;
+      }
+      return null;
+    }
+    function saveAnswerCache(examId, keys) { return safeWriteJSON(answerCacheKey(examId), { savedAt: Date.now(), answerKeys: keys }); }
+    function getAnswerCache(examId) {
+      const cached = safeReadJSON(answerCacheKey(examId));
+      return cached && Array.isArray(cached.answerKeys) ? cached.answerKeys : null;
+    }
+    function saveActiveTestState() {
+      if (!currentExam || !questions.length || submitted) return;
+      safeWriteJSON(ACTIVE_TEST_KEY, { examId: currentExam.id, exam: currentExam.exam, set: currentExam.set, duration: currentExam.duration, marks: currentMarks, negativeMarks: currentNegativeMarks, questions, selectedAnswers, currentIndex, endsAt: testEndsAt, savedAt: Date.now() });
+    }
+    function clearActiveTestState() {
+      try { localStorage.removeItem(ACTIVE_TEST_KEY); } catch (_) {}
+      if (activeTestSaveTimer) clearInterval(activeTestSaveTimer);
+      activeTestSaveTimer = null;
+    }
+    function historyStorageKey(examId) { return HISTORY_PREFIX + String(examId || ""); }
+    function getTestHistory(examId) {
+      try { const v = JSON.parse(localStorage.getItem(historyStorageKey(examId)) || "[]"); return Array.isArray(v) ? v : []; }
+      catch (e) { console.warn("History read error:", e); return []; }
+    }
+    function saveTestHistory(result) {
+      const attempts = getTestHistory(result.examId);
+      if (attempts.length >= 2) {
+        attempts.slice(0, -1).forEach(old => { delete old.questions; });
+      }
+      attempts.push(result);
+      try { localStorage.setItem(historyStorageKey(result.examId), JSON.stringify(attempts)); return true; }
+      catch (e) {
+        try {
+          localStorage.setItem(historyStorageKey(result.examId), JSON.stringify([result]));
+          return true;
+        } catch (_) {
+          alert("à¤«à¥‹à¤¨ à¤•à¥‡ browser storage à¤®à¥‡à¤‚ à¤œà¤—à¤¹ à¤•à¤® à¤¹à¥ˆà¥¤ Result à¤¸à¥à¤•à¥à¤°à¥€à¤¨ à¤ªà¤° à¤¦à¤¿à¤–à¥‡à¤—à¤¾, à¤²à¥‡à¤•à¤¿à¤¨ à¤¹à¤¿à¤¸à¥à¤Ÿà¥à¤°à¥€ à¤¸à¥‡à¤µ à¤¨à¤¹à¥€à¤‚ à¤¹à¥‹ à¤¸à¤•à¥€à¥¤");
+          return false;
+        }
+      }
+    }
+    function showSavedResult(examId) {
+      const attempts = getTestHistory(examId), result = attempts[attempts.length - 1];
+      if (!result) return alert("à¤‡à¤¸ à¤Ÿà¥‡à¤¸à¥à¤Ÿ à¤•à¤¾ à¤•à¥‹à¤ˆ à¤ªà¥à¤°à¤¾à¤¨à¤¾ Result à¤¨à¤¹à¥€à¤‚ à¤®à¤¿à¤²à¤¾à¥¤");
+      currentExam = { id: result.examId, exam: result.exam, set: result.set };
+      questions = result.questions || []; answerKeys = result.answerKeys || []; selectedAnswers = result.selectedAnswers || {};
+      currentMarks = parseScoreValue(result.marks, DEFAULT_MARKS); currentNegativeMarks = parseScoreValue(result.negativeMarks, DEFAULT_NEGATIVE_MARKS);
+      finalScore = Number(result.score || 0); rankNumber = null; renderResult(true);
+    }
+    function showOnly(screenId) {
+      ["home-screen", "quiz-screen", "result-screen"].forEach(id => $(id).classList.add("hidden"));
+      $(screenId).classList.remove("hidden"); $("app-header").classList.toggle("hidden", screenId !== "home-screen");
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+    function escapeHTML(value) { return String(value ?? "").replace(/[&<>"']/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch])); }
+
+    function parseJsonField(value, fieldName) {
+      if (Array.isArray(value)) return value;
+      if (value && typeof value === "object") {
+        if (value.arrayValue) {
+          const arr = value.arrayValue.values || [];
+          return arr.map(v => firestoreRestValueToJS(v));
+        }
+        if (value.stringValue !== undefined) return parseJsonField(value.stringValue, fieldName);
+        if (value.mapValue) return parseJsonField(firestoreRestValueToJS(value), fieldName);
+        if (value.answerKeys !== undefined) return parseJsonField(value.answerKeys, fieldName);
+        if (value.fields && value.fields.answerKeys !== undefined) return parseJsonField(value.fields.answerKeys, fieldName);
+        if (value.document && value.document.fields && value.document.fields.answerKeys !== undefined) return parseJsonField(value.document.fields.answerKeys, fieldName);
+        const numKeys = Object.keys(value).filter(k => /^\d+$/.test(k)).sort((a, b) => Number(a) - Number(b));
+        if (numKeys.length) return numKeys.map(k => value[k]);
+      }
+      if (typeof value === "string") {
+        const raw = value.trim();
+        if (!raw) throw new Error(`${fieldName} à¤–à¤¾à¤²à¥€ à¤¹à¥ˆà¥¤`);
+        try {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+          if (parsed && typeof parsed === "object") {
+            if (parsed.answerKeys !== undefined) return parseJsonField(parsed.answerKeys, fieldName);
+            if (parsed.fields && parsed.fields.answerKeys !== undefined) return parseJsonField(parsed.fields.answerKeys, fieldName);
+            const numKeys = Object.keys(parsed).filter(k => /^\d+$/.test(k)).sort((a, b) => Number(a) - Number(b));
+            if (numKeys.length) return numKeys.map(k => parsed[k]);
+          }
+        } catch (_) {}
+        try {
+          const repaired = raw.replace(/\r?\n/g, " ").replace(/\}\s*\{/g, "},{").replace(/,\s*\]/g, "]");
+          const parsed2 = JSON.parse(repaired);
+          if (Array.isArray(parsed2)) return parsed2;
+          if (parsed2 && parsed2.answerKeys !== undefined) return parseJsonField(parsed2.answerKeys, fieldName);
+        } catch (_) {}
+      }
+      throw new Error(`${fieldName} à¤•à¤¾ à¤¡à¥‡à¤Ÿà¤¾ à¤¸à¤¹à¥€ JSON Array à¤¨à¤¹à¥€à¤‚ à¤¹à¥ˆà¥¤`);
+    }
+
+    function optionLetter(i) { return ["A","B","C","D","E"][i] || String(i + 1); }
+    function getQuestionOptionCount(q) {
+      const options = Array.isArray(q.options) ? q.options : [], count = Number(q.optionCount);
+      return count === 4 || count === 5 ? count : (String(options[4] ?? "").trim() ? 5 : 4);
+    }
+    function isSkipOption(q, selected) { return selected === "E" && String(q.optionEType || "ANSWER").toUpperCase() === "SKIP"; }
+    function normalizeAnswer(answer, options) {
+      const raw = String(answer ?? "").trim(); if (!raw) return "";
+      const upper = raw.toUpperCase(); if (/^[A-E]$/.test(upper)) return upper;
+      if (/^[1-5]$/.test(raw)) return optionLetter(Number(raw) - 1);
+      const found = options.findIndex(opt => String(opt).trim().toLowerCase() === raw.toLowerCase());
+      return found >= 0 ? optionLetter(found) : upper;
+    }
+
+    function renderQuestionText(rawQuestion) {
+      const raw = String(rawQuestion ?? "").replace(/\r\n?/g, "\n").trim(), escaped = escapeHTML(raw);
+      const matchingHint = /(?:à¤¸à¥‚à¤šà¥€\s*(?:[-â€“]?\s*[I1]|I|II)?|à¤¸à¥à¤®à¥‡à¤²à¤¿à¤¤|à¤®à¤¿à¤²à¤¾à¤¨\s*à¤•à¥€à¤œà¤¿à¤|à¤®à¤¿à¤²à¤¾à¤‡à¤|à¤®à¤¿à¤²à¤¾à¤¨\s*à¤•à¤°à¥‡à¤‚)/i.test(raw);
+      if (matchingHint) {
+        const colonPos = raw.search(/[:ï¼š]/), searchFrom = colonPos >= 0 ? colonPos + 1 : 0;
+        const firstItem = raw.slice(searchFrom).match(/\s*(?:[A-D]|[1-4])\s*[.)-]\s*/i);
+        const starts = [...raw.slice(searchFrom).matchAll(/(?:^|,\s*)(?:[A-D]|[1-4])\s*[.)-]\s*/g)];
+        if (firstItem && starts.length >= 2) {
+          const firstPos = searchFrom + firstItem.index + firstItem[0].search(/(?:[A-D]|[1-4])\s*[.)-]/i);
+          const intro = raw.slice(0, firstPos).replace(/[,:ï¼š\s]+$/, "").trim(), chunks = raw.slice(firstPos).trim().split(/,\s*(?=(?:[A-D]|[1-4])\s*[.)-]\s*)/);
+          const left = [], right = [], pairRe = new RegExp("^((?:[A-D]|[1-4]))\\s*[.)-]\\s*([\\s\\S]*?)\\s*\\(\\s*((?:[A-D]|[1-4]|iv|iii|ii|i|v))\\s*[.)-]\\s*([\\s\\S]*?)\\s*\\)$", "i");
+          for (const part of chunks) { const m = part.trim().match(pairRe); if (!m) { left.length = 0; right.length = 0; break; } left.push(`<div class="matching-cell"><b>${escapeHTML(m[1])}.</b> ${escapeHTML(m[2].trim())}</div>`); right.push(`<div class="matching-cell"><b>${escapeHTML(m[3])}.</b> ${escapeHTML(m[4].trim())}</div>`); }
+          if (left.length >= 2 && left.length === right.length) return `${intro ? `<p class="mb-3 question-structured">${escapeHTML(intro)}</p>` : ""}<div class="matching-grid"><div class="matching-cell matching-head">à¤¸à¥‚à¤šà¥€-I</div><div class="matching-cell matching-head">à¤¸à¥‚à¤šà¥€-II</div>${left.map((c,i)=>c+right[i]).join("")}</div>`;
+        }
+      }
+      const aPos = raw.search(/à¤•à¤¥à¤¨\s*\(A\)\s*[:ï¼š-]/i), rMatch = /à¤•à¤¾à¤°à¤£\s*\(R\)\s*[:ï¼š-]/i;
+      if (aPos >= 0) {
+        const afterA = raw.slice(aPos).match(/à¤•à¤¥à¤¨\s*\(A\)\s*[:ï¼š-]/i), rPosRel = raw.slice(aPos + (afterA ? afterA[0].length : 0)).search(rMatch);
+        if (rPosRel >= 0) {
+          const aStart = aPos + afterA[0].length, rPos = aStart + rPosRel, rHead = raw.slice(rPos).match(rMatch)[0];
+          const intro = raw.slice(0,aPos).trim(), aText = raw.slice(aStart,rPos).trim(), rText = raw.slice(rPos+rHead.length).trim();
+          return `${intro ? `<p class="mb-3 question-structured">${escapeHTML(intro)}</p>` : ""}<div class="space-y-2"><div class="rounded-lg border border-blue-200 bg-blue-50 p-3"><b>à¤•à¤¥à¤¨ (A)</b><p class="mt-1 question-structured">${escapeHTML(aText)}</p></div><div class="rounded-lg border border-amber-200 bg-amber-50 p-3"><b>à¤•à¤¾à¤°à¤£ (R)</b><p class="mt-1 question-structured">${escapeHTML(rText)}</p></div></div>`;
+        }
+      }
+      const statementHint = /à¤•à¤¥à¤¨|à¤¸à¥à¤¥à¤²à¥‹à¤‚\s*à¤ªà¤°\s*à¤µà¤¿à¤šà¤¾à¤°|à¤¤à¤¤à¥à¤µà¥‹à¤‚\s*à¤®à¥‡à¤‚\s*à¤¸à¥‡|à¤¨à¤¿à¤®à¥à¤¨à¤²à¤¿à¤–à¤¿à¤¤\s*(?:à¤¸à¥à¤¥à¤²à¥‹à¤‚|à¤¤à¤¤à¥à¤µà¥‹à¤‚|à¤¬à¤¿à¤‚à¤¦à¥à¤“à¤‚)|statements/i.test(raw);
+      if (statementHint) {
+        const marks = [...raw.matchAll(/\(\s*(?:\d{1,2}|iv|iii|ii|i|v)\s*\)|(?:^|[\s:])([1-9])\s*[-.)]\s+/gim)];
+        if (marks.length >= 2) {
+          const first = marks[0].index + (marks[0][0].match(/^\s/) ? marks[0][0].search(/\S/) : 0), intro = raw.slice(0,first).replace(/[:ï¼š\s]+$/,"").trim();
+          const chunks = raw.slice(first).split(/(?=\(\s*(?:\d{1,2}|iv|iii|ii|i|v)\s*\)|(?:^|[\s:])[1-9]\s*[-.)]\s+)/im).filter(x=>x.trim());
+          if (chunks.length >= 2) return `${intro ? `<p class="mb-3 question-structured">${escapeHTML(intro)}</p>` : ""}<div class="space-y-2">${chunks.map(x=>`<div class="statement-item">${escapeHTML(x.trim())}</div>`).join("")}</div>`;
+        }
+      }
+      return `<div class="question-structured">${escaped}</div>`;
+    }
+    function optionTextForAnswer(answer, options) { return /^[A-E]$/.test(answer) ? (options[answer.charCodeAt(0)-65] || "") : ""; }
+    function showHomeError(message) { $("home-error").textContent = message; $("home-error").classList.remove("hidden"); }
+
+    function getCatalogCardTheme(index, examName) {
+      const label = String(examName || "").toLowerCase();
+      if (label.includes("current") || label.includes("notes") || label.includes("à¤•à¤°à¤‚à¤Ÿ")) {
+        return { cardClass: "catalog-card-peach", icon: "ðŸ“°" };
+      }
+      if (label.includes("bihar") || label.includes("gk") || label.includes("à¤‡à¤¤à¤¿à¤¹à¤¾à¤¸") || label.includes("à¤¸à¤‚à¤µà¤¿à¤§à¤¾à¤¨") || label.includes("à¤­à¥‚à¤—à¥‹à¤²")) {
+        return { cardClass: "catalog-card-mint", icon: "ðŸ“˜" };
+      }
+      const themes = [
+        { cardClass: "catalog-card-lavender", icon: "ðŸ“" },
+        { cardClass: "catalog-card-sky", icon: "ðŸ“š" },
+        { cardClass: "catalog-card-peach", icon: "ðŸŽ¯" },
+        { cardClass: "catalog-card-mint", icon: "ðŸ†" }
+      ];
+      return themes[index % themes.length];
+    }
+
+    function cleanupRemovedSetsStorage(activeIds) {
+      try {
+        const toRemove = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (!key) continue;
+          if (key.startsWith(HISTORY_PREFIX)) {
+            const id = key.slice(HISTORY_PREFIX.length);
+            if (!activeIds.has(id)) toRemove.push(key);
+          } else if (key.startsWith(ANSWER_CACHE_PREFIX)) {
+            const id = key.slice(ANSWER_CACHE_PREFIX.length);
+            if (!activeIds.has(id)) toRemove.push(key);
+          } else if (key.startsWith("FTE_QUESTION_CACHE_V1_")) {
+            const id = key.slice("FTE_QUESTION_CACHE_V1_".length);
+            if (!activeIds.has(id)) toRemove.push(key);
+          }
+        }
+        toRemove.forEach(k => localStorage.removeItem(k));
+      } catch (e) { console.warn(e); }
+    }
+
+    function renderArchivedHistorySection(activeIds) {
+      return "";
+    }
+
+    function renderExamButtons() {
+      const list = $("exam-list"), grouped = new Map();
+      examSets.forEach((item, index) => {
+        const name = item.exam || "à¤…à¤¨à¥à¤¯ à¤ªà¤°à¥€à¤•à¥à¤·à¤¾";
+        if (!grouped.has(name)) grouped.set(name, []);
+        grouped.get(name).push({ ...item, index });
+      });
+
+      const activeIds = new Set(examSets.map(x => String(x.id)));
+      const examEntries = [...grouped.entries()];
+
+      if (selectedCatalogExam && grouped.has(selectedCatalogExam)) {
+        const sets = grouped.get(selectedCatalogExam) || [];
+        $("catalog-heading").textContent = `â˜… ${selectedCatalogExam} (${sets.length} Set)`;
+        list.innerHTML = `
+          <div class="mb-3 flex items-center justify-between gap-2">
+            <button type="button" id="back-to-catalog-btn" class="rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100">â† à¤¸à¤­à¥€ Exam / Category</button>
+            <span class="text-xs font-semibold text-slate-500">${sets.length} Set à¤‰à¤ªà¤²à¤¬à¥à¤§</span>
+          </div>
+          <div class="space-y-3">
+            ${sets.map(item => {
+              const attempts = getTestHistory(item.id).length;
+              const qLabel = item.questionCount ? `${item.questionCount} Question` : "à¤ªà¥à¤°à¤¶à¥à¤¨ Set";
+              const dLabel = `${parseDurationMinutes(item.duration)} Min`;
+              return `
+                <div class="set-row-card flex flex-col justify-between gap-3 rounded-2xl p-4 sm:flex-row sm:items-center">
+                  <div class="flex items-start gap-3 min-w-0">
+                    <div class="catalog-icon-badge">ðŸ“„</div>
+                    <div class="min-w-0">
+                      <h4 class="font-bold text-slate-900 text-base">${escapeHTML(item.set || "à¤®à¥à¤–à¥à¤¯ Set")}</h4>
+                      <p class="mt-1 text-xs font-medium text-slate-600">${qLabel} Â· ${dLabel} Â· +${item.marks} / -${item.negativeMarks}</p>
+                      ${attempts ? `<p class="mt-1 text-xs font-bold text-green-700">âœ“ à¤Ÿà¥‡à¤¸à¥à¤Ÿ à¤ªà¥‚à¤°à¤¾ Â· ${attempts} à¤ªà¥à¤°à¤¯à¤¾à¤¸</p>` : ""}
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    ${attempts ? `<button data-view-result="${escapeHTML(item.id)}" class="set-action-pill hover:bg-slate-50">ðŸ“Š Result</button>` : ""}
+                    <button data-start-index="${item.index}" class="set-action-pill hover:bg-blue-50">${attempts ? "â†» Retry" : "â–¶ Start"} <span class="text-blue-700">ðŸ”“</span></button>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+          ${renderArchivedHistorySection(activeIds)}
+        `;
+
+        const backBtn = $("back-to-catalog-btn");
+        if (backBtn) {
+          backBtn.addEventListener("click", () => {
+            selectedCatalogExam = null;
+            renderExamButtons();
+          });
+        }
+        list.querySelectorAll("[data-start-index]").forEach(b => b.addEventListener("click", () => startTest(Number(b.dataset.startIndex))));
+        list.querySelectorAll("[data-view-result]").forEach(b => b.addEventListener("click", () => showSavedResult(b.dataset.viewResult)));
+        return;
+      }
+
+      selectedCatalogExam = null;
+      $("catalog-heading").textContent = "â˜… Practice Set";
+
+      const quickStrip = examEntries.length > 1 ? `
+        <div class="mb-4">
+          <p class="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">Quick Sets</p>
+          <div class="flex gap-2.5 overflow-x-auto pb-1">
+            ${examEntries.slice(0, 4).map(([examName, sets], idx) => {
+              const totalQs = sets.reduce((sum, s) => sum + (Number(s.questionCount) || 0), 0);
+              return `
+                <button type="button" data-open-catalog="${escapeHTML(examName)}" class="catalog-card-lavender min-w-[175px] shrink-0 rounded-2xl p-3 text-left transition hover:-translate-y-0.5">
+                  <p class="line-clamp-2 text-sm font-extrabold text-slate-900">${escapeHTML(examName)}</p>
+                  <p class="mt-1 text-[11px] font-semibold text-slate-600">${sets.length} Set${totalQs ? ` Â· ${totalQs} Qs` : ""}</p>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      ` : "";
+
+      const gridCards = `
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          ${examEntries.map(([examName, sets], idx) => {
+            const theme = getCatalogCardTheme(idx, examName);
+            const totalQs = sets.reduce((sum, s) => sum + (Number(s.questionCount) || 0), 0);
+            const totalAttempts = sets.reduce((sum, s) => sum + getTestHistory(s.id).length, 0);
+            return `
+              <button type="button" data-open-catalog="${escapeHTML(examName)}" class="${theme.cardClass} flex items-center gap-3.5 rounded-2xl p-4 text-left transition hover:-translate-y-0.5 hover:shadow-md">
+                <div class="catalog-icon-badge">${theme.icon}</div>
+                <div class="min-w-0 flex-1">
+                  <p class="font-extrabold text-slate-900 leading-snug">${escapeHTML(examName)}</p>
+                  <p class="mt-1 text-xs font-semibold text-slate-600">${sets.length} Set${totalQs ? ` Â· ${totalQs} Questions` : ""}</p>
+                  ${totalAttempts ? `<p class="mt-1 text-[11px] font-bold text-emerald-700">âœ“ ${totalAttempts} Attempt</p>` : ""}
+                </div>
+                <span class="text-sm font-bold text-slate-500">â€º</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      const chapterSection = examEntries.length >= 2 ? `
+        <div class="mt-5 pt-4 border-t border-slate-100">
+          <h4 class="mb-2.5 text-sm font-extrabold text-slate-800">â˜… Chapter & Set Wise Practice</h4>
+          <div class="flex gap-2.5 overflow-x-auto pb-1">
+            ${examEntries.map(([examName, sets], idx) => {
+              const theme = getCatalogCardTheme(idx + 1, examName);
+              return `
+                <button type="button" data-open-catalog="${escapeHTML(examName)}" class="${theme.cardClass} min-w-[140px] shrink-0 rounded-2xl p-3 text-left transition hover:-translate-y-0.5">
+                  <p class="line-clamp-1 text-sm font-extrabold text-slate-900">${escapeHTML(examName)}</p>
+                  <p class="mt-1 text-xs font-semibold text-slate-600">${sets.length} Test Set</p>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      ` : "";
+
+      list.innerHTML = quickStrip + gridCards + chapterSection + renderArchivedHistorySection(activeIds);
+
+      list.querySelectorAll("[data-open-catalog]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedCatalogExam = btn.dataset.openCatalog;
+          renderExamButtons();
+        });
+      });
+      list.querySelectorAll("[data-view-result]").forEach(b => b.addEventListener("click", () => showSavedResult(b.dataset.viewResult)));
+    }
+
+    function normalizeExamCatalog(items) {
+      if(!Array.isArray(items))return [];
+      return items.map(x=>({id:String(x.id||""),exam:String(x.exam||x.id||"à¤ªà¥à¤°à¤¾à¤¨à¥€ à¤ªà¤°à¥€à¤•à¥à¤·à¤¾"),set:String(x.set||""),questionCount:Number(x.questionCount||0),duration:parseDurationMinutes(x.duration),marks:parseScoreValue(x.marks,DEFAULT_MARKS),negativeMarks:parseScoreValue(x.negativeMarks,DEFAULT_NEGATIVE_MARKS),updatedAt:String(x.updatedAt||"")})).filter(x=>x.id);
+    }
+    function applyExamCatalog(items, saveTs = false) {
+      examSets=normalizeExamCatalog(items);
+      safeWriteJSON(EXAM_CACHE_KEY,examSets);
+      if (saveTs) {
+        safeWriteJSON(EXAM_CACHE_TS_KEY, Date.now());
+        cleanupRemovedSetsStorage(new Set(examSets.map(x => String(x.id))));
+      }
+      if(!examSets.length)$("exam-list").innerHTML='<p class="rounded-xl bg-amber-50 p-4 text-center text-sm text-amber-800">à¤…à¤­à¥€ à¤•à¥‹à¤ˆ à¤Ÿà¥‡à¤¸à¥à¤Ÿ à¤‰à¤ªà¤²à¤¬à¥à¤§ à¤¨à¤¹à¥€à¤‚ à¤¹à¥ˆà¥¤ Google Sheet à¤¸à¥‡ Firebase Sync à¤•à¤°à¥‡à¤‚à¥¤</p>';
+      else renderExamButtons();
+    }
+    async function loadExamSets(force=false) {
+      if(examListLoading)return; examListLoading=true;
+      const list=$("exam-list"); $("home-error").classList.add("hidden"); $("refresh-btn").disabled=true;
+      const local=safeReadJSON(EXAM_CACHE_KEY,[]);
+      const lastSyncTs = Number(safeReadJSON(EXAM_CACHE_TS_KEY, 0));
+      const isCacheFresh = !force && Array.isArray(local) && local.length && (Date.now() - lastSyncTs < CATALOG_TTL_MS);
+
+      if((!examSets.length||force)&&Array.isArray(local)&&local.length){examSets=normalizeExamCatalog(local);renderExamButtons();}
+
+      if (isCacheFresh) {
+        $("refresh-btn").disabled = false;
+        examListLoading = false;
+        return;
+      }
+
+      if(!examSets.length)list.innerHTML='<p class="rounded-xl bg-slate-50 p-4 text-center text-sm text-slate-500">à¤ªà¤°à¥€à¤•à¥à¤·à¤¾ à¤¸à¥‚à¤šà¥€ à¤²à¥‹à¤¡ à¤¹à¥‹ à¤°à¤¹à¥€ à¤¹à¥ˆ...</p>';
+      else {const old=$("sync-status");if(old)old.remove();list.insertAdjacentHTML("afterbegin",'<p id="sync-status" class="mb-3 rounded-lg bg-blue-50 p-3 text-center text-xs text-blue-700">à¤¸à¥‚à¤šà¥€ à¤…à¤ªà¤¡à¥‡à¤Ÿ à¤¹à¥‹ à¤°à¤¹à¥€ à¤¹à¥ˆ...</p>');}
+      try {
+        try { const snap=await getDocFromCache(doc(db,CATALOG_COLLECTION,CATALOG_DOCUMENT_ID)); if(snap.exists()){let items=snap.data().sets;if(typeof items==="string")items=JSON.parse(items);if(Array.isArray(items))applyExamCatalog(items, false);} } catch(e){console.info("Firestore local catalog cache empty:",e);}
+        const data=await getFreshFirestoreData(CATALOG_COLLECTION,CATALOG_DOCUMENT_ID,7000,force);
+        let sets=data.sets;if(typeof sets==="string"){try{sets=JSON.parse(sets);}catch(_){throw new Error("Catalog JSON à¤—à¤²à¤¤ à¤¹à¥ˆà¥¤ Apps Script à¤¸à¥‡ Sync à¤•à¤°à¥‡à¤‚à¥¤");}}
+        if(!Array.isArray(sets))throw new Error("Firebase Catalog à¤¨à¤¹à¥€à¤‚ à¤®à¤¿à¤²à¤¾à¥¤ Apps Script à¤®à¥‡à¤‚ Sync Questions à¤šà¤²à¤¾à¤à¤à¥¤");
+        applyExamCatalog(sets, true);
+      } catch(e) {
+        console.warn("Catalog refresh failed:",e);
+        const offline=safeReadJSON(EXAM_CACHE_KEY,[]);
+        if(Array.isArray(offline)&&offline.length){examSets=normalizeExamCatalog(offline);renderExamButtons();showHomeError("à¤…à¤­à¥€ CDN/Firebase à¤¸à¥‡ à¤¨à¤ˆ à¤¸à¥‚à¤šà¥€ à¤¨à¤¹à¥€à¤‚ à¤®à¤¿à¤²à¥€à¥¤ à¤«à¥‹à¤¨ à¤®à¥‡à¤‚ à¤¸à¥‡à¤µ à¤¸à¥‚à¤šà¥€ à¤¦à¤¿à¤–à¤¾à¤ˆ à¤œà¤¾ à¤°à¤¹à¥€ à¤¹à¥ˆà¥¤");}
+        else {examSets=[];list.innerHTML="";showHomeError(e.message||"à¤ªà¤°à¥€à¤•à¥à¤·à¤¾ à¤¸à¥‚à¤šà¥€ à¤²à¥‹à¤¡ à¤¨à¤¹à¥€à¤‚ à¤¹à¥à¤ˆà¥¤");}
+      } finally {const s=$("sync-status");if(s)s.remove();$("refresh-btn").disabled=false;examListLoading=false;}
+    }
+
+    function startAnswerKeyPrefetch(examId,minCount=0) {
+      const id=String(examId);
+      if(answerKeyPrefetchPromise&&answerKeyPrefetchExamId===id)return answerKeyPrefetchPromise;
+      answerKeyPrefetchExamId=id;
+      answerKeyPrefetchPromise=getFreshFirestoreData("exam_answer_keys",examId,8000,false).then(data=>{
+        const keys=parseJsonField(data.answerKeys,"Answer Keys"),expected=minCount||(currentExam&&String(currentExam.id)===id?questions.length:0);
+        if(!expected||keys.length>=expected){saveAnswerCache(examId,keys);if(currentExam&&String(currentExam.id)===id)answerKeys=keys;}
+        return keys;
+      }).catch(e=>{console.info("Answer key prefetch skipped:",e);return null;});
+      return answerKeyPrefetchPromise;
+    }
+
+    async function startTest(index) {
+      if(startingTest)return; const selected=examSets[index]; if(!selected)return alert("à¤¯à¤¹ à¤Ÿà¥‡à¤¸à¥à¤Ÿ à¤¸à¥‚à¤šà¥€ à¤®à¥‡à¤‚ à¤‰à¤ªà¤²à¤¬à¥à¤§ à¤¨à¤¹à¥€à¤‚ à¤¹à¥ˆà¥¤");
+      startingTest=true; currentExam={...selected}; document.querySelectorAll("[data-start-index]").forEach(b=>b.disabled=true);
+      $("quiz-title").textContent=`${currentExam.exam}${currentExam.set?" â€” "+currentExam.set:""}`;$("quiz-subtitle").textContent="à¤ªà¥à¤°à¤¶à¥à¤¨ à¤¤à¥ˆà¤¯à¤¾à¤° à¤¹à¥‹ à¤°à¤¹à¥‡ à¤¹à¥ˆà¤‚...";
+      $("question-card").innerHTML='<div class="py-12 text-center"><div class="text-3xl animate-pulse">â³</div><p class="mt-3 font-bold text-blue-700">à¤ªà¤°à¥€à¤•à¥à¤·à¤¾ à¤²à¥‹à¤¡ à¤¹à¥‹ à¤°à¤¹à¥€ à¤¹à¥ˆ...</p><p class="mt-1 text-sm text-slate-500">à¤•à¥ƒà¤ªà¤¯à¤¾ à¤ªà¥à¤°à¤¤à¥€à¤•à¥à¤·à¤¾ à¤•à¤°à¥‡à¤‚à¥¤</p></div>';
+      $("timer-wrap").classList.add("hidden");$("next-btn").disabled=true;$("submit-btn").disabled=true;showOnly("quiz-screen");
+      try {
+        const id=currentExam.id; let data=await getQuestionCache(id); answerKeys=getAnswerCache(id)||[];
+        const keyPromise=!answerKeys.length?startAnswerKeyPrefetch(id,Number(currentExam.questionCount||0)):Promise.resolve(answerKeys);
+        if(data) {
+          getFreshFirestoreData("exam_sets",id,7000,false).then(fresh=>{
+            const qs=parseJsonField(fresh.questions,"Questions");if(!qs.length)return;
+            return saveQuestionCache(id,{questions:qs,duration:parseDurationMinutes(fresh.duration,currentExam?.duration||DEFAULT_DURATION_MINUTES),marks:parseScoreValue(fresh.marks,DEFAULT_MARKS),negativeMarks:parseScoreValue(fresh.negativeMarks,DEFAULT_NEGATIVE_MARKS),updatedAt:fresh.updatedAt||""});
+          }).catch(e=>console.info("Background CDN refresh skipped:",e));
+        } else {
+          const fresh=await getFreshFirestoreData("exam_sets",id,9000,false), qs=parseJsonField(fresh.questions,"Questions");
+          if(!qs.length)throw new Error("à¤‡à¤¸ Set à¤®à¥‡à¤‚ à¤•à¥‹à¤ˆ à¤ªà¥à¤°à¤¶à¥à¤¨ à¤¨à¤¹à¥€à¤‚ à¤¹à¥ˆà¥¤");
+          data={questions:qs,duration:parseDurationMinutes(fresh.duration,currentExam.duration||DEFAULT_DURATION_MINUTES),marks:parseScoreValue(fresh.marks,DEFAULT_MARKS),negativeMarks:parseScoreValue(fresh.negativeMarks,DEFAULT_NEGATIVE_MARKS),updatedAt:fresh.updatedAt||""};
+          await saveQuestionCache(id,data);
+        }
+        if(!Array.isArray(data.questions)||!data.questions.length)throw new Error("à¤‡à¤¸ Set à¤•à¥‡ à¤¸à¥‡à¤µ à¤ªà¥à¤°à¤¶à¥à¤¨ à¤¸à¤¹à¥€ à¤¨à¤¹à¥€à¤‚ à¤¹à¥ˆà¤‚à¥¤");
+        questions=data.questions;currentExam.duration=parseDurationMinutes(data.duration,currentExam.duration||DEFAULT_DURATION_MINUTES);
+        currentMarks=parseScoreValue(data.marks,DEFAULT_MARKS);currentNegativeMarks=parseScoreValue(data.negativeMarks,DEFAULT_NEGATIVE_MARKS);
+        selectedAnswers={};currentIndex=0;submitted=false;clearActiveTestState();
+        keyPromise.then(keys=>{if(Array.isArray(keys)&&keys.length>=questions.length&&currentExam&&String(currentExam.id)===String(id)){answerKeys=keys;saveAnswerCache(id,keys);}}).catch(()=>{});
+        $("quiz-title").textContent=`${currentExam.exam}${currentExam.set?" â€” "+currentExam.set:""}`;
+        $("quiz-subtitle").textContent=`à¤¸à¤¹à¥€ à¤‰à¤¤à¥à¤¤à¤°: +${currentMarks} à¤…à¤‚à¤• Â· à¤—à¤²à¤¤ à¤‰à¤¤à¥à¤¤à¤°: -${currentNegativeMarks} à¤…à¤‚à¤•`;
+        $("timer-wrap").classList.remove("hidden");$("next-btn").disabled=false;$("submit-btn").disabled=false;
+        startTimer(currentExam.duration*60);renderQuestion();saveActiveTestState();activeTestSaveTimer=setInterval(saveActiveTestState,15000);
+      } catch(e) {console.error("Test start error:",e);clearActiveTestState();showOnly("home-screen");alert("à¤ªà¤°à¥€à¤•à¥à¤·à¤¾ à¤¶à¥à¤°à¥‚ à¤¨à¤¹à¥€à¤‚ à¤¹à¥‹ à¤¸à¤•à¥€à¥¤\n"+(e.message||"à¤‡à¤‚à¤Ÿà¤°à¤¨à¥‡à¤Ÿ à¤šà¤¾à¤²à¥‚ à¤•à¤°à¤•à¥‡ à¤¦à¥‹à¤¬à¤¾à¤°à¤¾ à¤•à¥‹à¤¶à¤¿à¤¶ à¤•à¤°à¥‡à¤‚à¥¤"));}
+      finally {startingTest=false;document.querySelectorAll("[data-start-index]").forEach(b=>b.disabled=false);}
+    }
+
+    function startTimer(totalSeconds,existingEndsAt=0) {
+      clearInterval(timerInterval);testEndsAt=existingEndsAt>Date.now()?existingEndsAt:Date.now()+totalSeconds*1000;updateTimerFromDeadline();
+      timerInterval=setInterval(()=>{updateTimerFromDeadline();if(secondsLeft<=0){clearInterval(timerInterval);submitTest(true);}},1000);
+    }
+    function updateTimerFromDeadline(){secondsLeft=Math.max(0,Math.ceil((testEndsAt-Date.now())/1000));updateTimer();}
+    function updateTimer(){const m=Math.floor(secondsLeft/60).toString().padStart(2,"0"),s=(secondsLeft%60).toString().padStart(2,"0");$("timer").textContent=`${m}:${s}`;$("timer-wrap").classList.toggle("bg-red-100",secondsLeft<=60);}
+    function normalizeImageUrl(url) {
+      let raw=String(url??"").trim();if(!raw)return "";raw=raw.replace(/&amp;/g,"&");
+      const file=raw.match(/drive\.google\.com\/file\/d\/([^/?#]+)/i);if(file)return `https://drive.google.com/thumbnail?id=${encodeURIComponent(file[1])}&sz=w1000`;
+      if(/drive\.google\.com/i.test(raw)){const id=raw.match(/[?&]id=([^&]+)/i);if(id)return `https://drive.google.com/thumbnail?id=${encodeURIComponent(id[1])}&sz=w1000`;}
+      return raw;
+    }
+    function renderQuestion() {
+      const q=questions[currentIndex],options=Array.isArray(q.options)?q.options:[],count=getQuestionOptionCount(q),selected=selectedAnswers[currentIndex]||"",imageUrl=normalizeImageUrl(q.imageUrl);
+      const image=imageUrl?`<img src="${escapeHTML(imageUrl)}" alt="Question image" loading="lazy" referrerpolicy="no-referrer" class="mx-auto my-4 max-h-64 max-w-full rounded-xl object-contain" onerror="this.style.display='none'">`:"";
+      $("progress-label").textContent=`à¤ªà¥à¤°à¤¶à¥à¤¨ ${currentIndex+1} / ${questions.length}`;$("progress-bar").style.width=`${((currentIndex+1)/questions.length)*100}%`;
+      $("question-card").innerHTML=`<p class="mb-3 text-sm font-bold text-blue-700">Question ${currentIndex+1}</p><div class="text-lg font-semibold leading-relaxed">${renderQuestionText(q.question)}</div>${image}<div class="mt-5 space-y-3">${options.slice(0,count).map((option,i)=>{const letter=optionLetter(i);return `<label class="option-card flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 p-3.5 transition hover:bg-slate-50"><input class="mt-1 h-4 w-4 shrink-0 accent-blue-600" type="radio" name="answer" value="${letter}" ${selected===letter?"checked":""}><span class="font-semibold">${letter}.</span><span class="whitespace-pre-wrap">${escapeHTML(option)}</span></label>`;}).join("")}</div>`;
+      if(window.MathJax?.typesetPromise)window.MathJax.typesetPromise([$("question-card")]).catch(e=>console.warn("MathJax:",e));
+      $("question-card").querySelectorAll('input[name="answer"]').forEach(input=>input.addEventListener("change",()=>{selectedAnswers[currentIndex]=input.value;saveActiveTestState();}));
+      $("prev-btn").disabled=currentIndex===0;$("next-btn").textContent=currentIndex===questions.length-1?"Submit Test âœ“":"Next â†’";
+    }
+    $("prev-btn").addEventListener("click",()=>{if(currentIndex>0){currentIndex--;renderQuestion();saveActiveTestState();}});
+    function confirmSubmit() {
+      const unanswered=questions.filter((q,i)=>{const chosen=selectedAnswers[i]||"";return !chosen||isSkipOption(q,chosen);}).length;
+      return confirm(unanswered?`${unanswered} à¤ªà¥à¤°à¤¶à¥à¤¨ à¤¬à¤¿à¤¨à¤¾ à¤‰à¤¤à¥à¤¤à¤° à¤•à¥‡ à¤¹à¥ˆà¤‚ à¤¯à¤¾ à¤†à¤ªà¤¨à¥‡ à¤ªà¥à¤°à¤¯à¤¾à¤¸ à¤¨à¤¹à¥€à¤‚ à¤•à¤¿à¤¯à¤¾ à¤¹à¥ˆà¥¤ à¤•à¥à¤¯à¤¾ à¤†à¤ª à¤Ÿà¥‡à¤¸à¥à¤Ÿ à¤œà¤®à¤¾ à¤•à¤°à¤¨à¤¾ à¤šà¤¾à¤¹à¤¤à¥‡ à¤¹à¥ˆà¤‚?`:"à¤•à¥à¤¯à¤¾ à¤†à¤ª à¤Ÿà¥‡à¤¸à¥à¤Ÿ à¤œà¤®à¤¾ à¤•à¤°à¤¨à¤¾ à¤šà¤¾à¤¹à¤¤à¥‡ à¤¹à¥ˆà¤‚?");
+    }
+    $("next-btn").addEventListener("click",()=>{if(currentIndex<questions.length-1){currentIndex++;renderQuestion();saveActiveTestState();}else if(confirmSubmit())submitTest(false);});
+    $("submit-btn").addEventListener("click",()=>{if(!submitted&&confirmSubmit())submitTest(false);});
+
+    async function loadAnswerKeysAfterSubmit() {
+      if(Array.isArray(answerKeys)&&answerKeys.length>=questions.length)return answerKeys;
+      const cached=getAnswerCache(currentExam.id);if(cached&&cached.length>=questions.length){answerKeys=cached;return cached;}
+      if(answerKeyPrefetchPromise&&answerKeyPrefetchExamId===String(currentExam.id)){
+        const prefetched=await answerKeyPrefetchPromise;if(Array.isArray(prefetched)&&prefetched.length>=questions.length){answerKeys=prefetched;answerKeyPrefetchPromise=null;answerKeyPrefetchExamId="";return prefetched;}
+        answerKeyPrefetchPromise=null;answerKeyPrefetchExamId="";
+      }
+      let lastError=null;
+      for(let attempt=1;attempt<=2;attempt++){try{
+        const data=await getFreshFirestoreData("exam_answer_keys",currentExam.id,8000,false),keys=parseJsonField(data.answerKeys,"Answer Keys");
+        saveAnswerCache(currentExam.id,keys);answerKeys=keys;answerKeyPrefetchPromise=null;answerKeyPrefetchExamId="";return keys;
+      }catch(e){lastError=e;if(attempt<2)await new Promise(r=>setTimeout(r,500));}}
+      if(cached&&cached.length){answerKeys=cached;return cached;}throw lastError||new Error("Answer Key à¤²à¥‹à¤¡ à¤¨à¤¹à¥€à¤‚ à¤¹à¥‹ à¤¸à¤•à¥€à¥¤");
+    }
+    async function submitTest(autoSubmitted=false) {
+      if(submitted)return;submitted=true;clearInterval(timerInterval);$("timer-wrap").classList.add("hidden");$("next-btn").disabled=true;$("submit-btn").disabled=true;
+      let keysMissingNote = false;
+      try {
+        try {
+          answerKeys=await loadAnswerKeysAfterSubmit();
+        } catch (keyErr) {
+          console.warn("Answer key fallback triggered:", keyErr);
+          answerKeys = [];
+          keysMissingNote = true;
+        }
+        let correctCount=0,wrongCount=0,skippedCount=0,unansweredCount=0;finalScore=0;
+        questions.forEach((q,i)=>{const key=answerKeys[i]||{},options=Array.isArray(q.options)?q.options:[],correct=normalizeAnswer(key.answer,options),chosen=selectedAnswers[i]||"";
+          if(isSkipOption(q,chosen)){skippedCount++;return;}if(!chosen){unansweredCount++;return;}
+          if(correct && chosen===correct){correctCount++;finalScore+=currentMarks;}else if(correct){wrongCount++;finalScore-=currentNegativeMarks;}
+        });
+        const result={examId:currentExam.id,exam:currentExam.exam,set:currentExam.set,score:finalScore,total:questions.length,marks:currentMarks,negativeMarks:currentNegativeMarks,correctCount,wrongCount,skippedCount,unansweredCount,keysMissingNote,timestamp:new Date().toISOString(),autoSubmitted:Boolean(autoSubmitted),questions,answerKeys,selectedAnswers};
+        saveTestHistory(result);clearActiveTestState();rankNumber=null;renderResult(false, keysMissingNote);
+      } catch(e) {
+        console.error(e);alert("Result à¤¸à¥‡à¤µ à¤•à¤°à¤¨à¥‡ à¤®à¥‡à¤‚ à¤¸à¤®à¤¸à¥à¤¯à¤¾ à¤†à¤ˆà¥¤ à¤†à¤ªà¤•à¥‡ à¤‰à¤¤à¥à¤¤à¤° à¤¸à¥à¤°à¤•à¥à¤·à¤¿à¤¤ à¤°à¤–à¥‡ à¤—à¤ à¤¹à¥ˆà¤‚à¥¤ à¤µà¤¿à¤µà¤°à¤£: "+(e.message||"Unknown error"));
+        submitted=false;$("timer-wrap").classList.remove("hidden");$("next-btn").disabled=false;$("submit-btn").disabled=false;
+        saveActiveTestState();
+      }
+    }
+    function renderResult(isSaved=false, keysMissingNote=false) {
+      showOnly("result-screen");const max=questions.length*currentMarks;
+      $("result-student").textContent=`${studentName} Â· ${currentExam.exam}${currentExam.set?" â€” "+currentExam.set:""}`;$("score-card").textContent=`à¤†à¤ªà¤•à¤¾ Score: ${finalScore} / ${max}`;
+      $("rank-line").textContent=keysMissingNote
+        ? "à¤Ÿà¥‡à¤¸à¥à¤Ÿ à¤¸à¤¬à¤®à¤¿à¤Ÿ à¤¹à¥‹ à¤—à¤¯à¤¾ à¤¹à¥ˆ (à¤‡à¤¸ Set à¤•à¥€ Answer Key à¤…à¤­à¥€ sync à¤¨à¤¹à¥€à¤‚ à¤®à¤¿à¤²à¥€, à¤‡à¤¸à¤²à¤¿à¤ score 0/à¤…à¤ªà¥‚à¤°à¥à¤£ à¤¦à¤¿à¤– à¤¸à¤•à¤¤à¤¾ à¤¹à¥ˆ)à¥¤"
+        : (isSaved?"à¤¯à¤¹ à¤†à¤ªà¤•à¥‡ à¤«à¥‹à¤¨ à¤®à¥‡à¤‚ à¤¸à¥‡à¤µ à¤•à¤¿à¤¯à¤¾ à¤—à¤¯à¤¾ à¤ªà¥à¤°à¤¾à¤¨à¤¾ Result à¤¹à¥ˆà¥¤":"Result à¤†à¤ªà¤•à¥‡ à¤«à¥‹à¤¨ à¤®à¥‡à¤‚ à¤¸à¥‡à¤µ à¤•à¤¿à¤¯à¤¾ à¤—à¤¯à¤¾ à¤¹à¥ˆà¥¤");
+      $("answer-review").innerHTML=questions.map((q,i)=>{const key=answerKeys[i]||{},options=Array.isArray(q.options)?q.options:[],correct=normalizeAnswer(key.answer,options),chosen=selectedAnswers[i]||"",skip=isSkipOption(q,chosen),right=!skip&&Boolean(correct)&&chosen===correct,wrong=Boolean(chosen)&&!skip&&Boolean(correct)&&!right;
+        const correctText=optionTextForAnswer(correct,options)||(correct&&!/^[A-E]$/.test(correct)?correct:""),chosenText=optionTextForAnswer(chosen,options);
+        let status=correct?"à¤‰à¤¤à¥à¤¤à¤° à¤¨à¤¹à¥€à¤‚ à¤¦à¤¿à¤¯à¤¾":"Answer Key à¤‰à¤ªà¤²à¤¬à¥à¤§ à¤¨à¤¹à¥€à¤‚",cls="border-slate-200 bg-slate-50";if(skip){status="à¤ªà¥à¤°à¤¯à¤¾à¤¸ à¤¨à¤¹à¥€à¤‚ à¤•à¤¿à¤¯à¤¾ à¤—à¤¯à¤¾ Â· 0 à¤…à¤‚à¤•";cls="border-amber-200 bg-amber-50";}else if(right){status=`à¤¸à¤¹à¥€ à¤‰à¤¤à¥à¤¤à¤° Â· +${currentMarks} à¤…à¤‚à¤•`;cls="border-green-200 bg-green-50";}else if(wrong){status=`à¤—à¤²à¤¤ à¤‰à¤¤à¥à¤¤à¤° Â· -${currentNegativeMarks} à¤…à¤‚à¤•`;cls="border-red-200 bg-red-50";}
+        return `<article class="w-full max-w-full rounded-xl border p-4 ${cls}"><div class="font-bold">Q${i+1}. ${renderQuestionText(q.question)}</div><p class="mt-2 text-sm">à¤†à¤ªà¤•à¤¾ à¤‰à¤¤à¥à¤¤à¤°: <b>${escapeHTML(chosen||"à¤‰à¤¤à¥à¤¤à¤° à¤¨à¤¹à¥€à¤‚ à¤¦à¤¿à¤¯à¤¾")}${chosenText?" â€” "+escapeHTML(chosenText):""}</b></p><p class="mt-1 text-sm text-green-700">à¤¸à¤¹à¥€ à¤‰à¤¤à¥à¤¤à¤°: <b>${escapeHTML(correct||"â€”")}${correctText?" â€” "+escapeHTML(correctText):""}</b></p><p class="mt-2 text-sm font-bold">${status}</p>${key.explanation?`<p class="mt-2 rounded-lg bg-white/80 p-3 text-sm"><b>Explanation:</b> ${escapeHTML(key.explanation)}</p>`:""}</article>`;
+      }).join("");
+      if(window.MathJax?.typesetPromise)window.MathJax.typesetPromise([$("answer-review")]).catch(e=>console.warn("MathJax:",e));
+    }
+    $("share-btn").addEventListener("click",()=>{const msg=`ðŸŽ¯ *FREE TEST EDUCATION RESULT* ðŸŽ¯\nðŸ“ Exam: ${currentExam.exam}${currentExam.set?" - "+currentExam.set:""}\nðŸ† Score: ${finalScore}/${questions.length*currentMarks}\n${rankNumber?"ðŸ… Rank: #"+rankNumber+"\n":""}\nFree Mock Test à¤•à¥‡ à¤²à¤¿à¤ à¤¹à¤®à¤¾à¤°à¥‡ WhatsApp Channel à¤¸à¥‡ à¤œà¥à¤¡à¤¼à¥‡à¤‚:\n${WHATSAPP_CHANNEL}`;window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`,"_blank","noopener,noreferrer");});
+
+    $("retry-btn").addEventListener("click",async()=>{
+      const previous=currentExam?{...currentExam}:null;if(!previous?.id)return alert("à¤‡à¤¸ à¤ªà¤°à¥€à¤•à¥à¤·à¤¾ à¤•à¥€ à¤œà¤¾à¤¨à¤•à¤¾à¤°à¥€ à¤¨à¤¹à¥€à¤‚ à¤®à¤¿à¤²à¥€à¥¤");
+      const cached=await getQuestionCache(previous.id);
+      if(cached?.questions?.length){
+        currentExam={...previous,duration:parseDurationMinutes(cached.duration||previous.duration)};questions=cached.questions;currentMarks=parseScoreValue(cached.marks,DEFAULT_MARKS);currentNegativeMarks=parseScoreValue(cached.negativeMarks,DEFAULT_NEGATIVE_MARKS);
+        selectedAnswers={};currentIndex=0;submitted=false;answerKeys=getAnswerCache(currentExam.id)||[];if(!answerKeys.length)startAnswerKeyPrefetch(currentExam.id,questions.length);
+        clearActiveTestState();$("quiz-title").textContent=`${currentExam.exam}${currentExam.set?" â€” "+currentExam.set:""}`;$("quiz-subtitle").textContent=`à¤¸à¤¹à¥€ à¤‰à¤¤à¥à¤¤à¤°: +${currentMarks} à¤…à¤‚à¤• Â· à¤—à¤²à¤¤ à¤‰à¤¤à¥à¤¤à¤°: -${currentNegativeMarks} à¤…à¤‚à¤• Â· à¤¦à¥‹à¤¬à¤¾à¤°à¤¾ à¤ªà¥à¤°à¤¯à¤¾à¤¸`;
+        showOnly("quiz-screen");$("timer-wrap").classList.remove("hidden");$("next-btn").disabled=false;$("submit-btn").disabled=false;startTimer(currentExam.duration*60);renderQuestion();saveActiveTestState();activeTestSaveTimer=setInterval(saveActiveTestState,15000);return;
+      }
+      let index=examSets.findIndex(x=>x.id===previous.id);if(index<0){await loadExamSets(true);index=examSets.findIndex(x=>x.id===previous.id);}
+      if(index<0)return alert("à¤¯à¤¹ à¤Ÿà¥‡à¤¸à¥à¤Ÿ Live à¤¸à¥‚à¤šà¥€ à¤®à¥‡à¤‚ à¤‰à¤ªà¤²à¤¬à¥à¤§ à¤¨à¤¹à¥€à¤‚ à¤¹à¥ˆ à¤”à¤° IndexedDB Cache à¤­à¥€ à¤¨à¤¹à¥€à¤‚ à¤®à¤¿à¤²à¤¾à¥¤");await startTest(index);
+    });
+    $("restart-btn").addEventListener("click",()=>{clearInterval(timerInterval);clearActiveTestState();questions=[];answerKeys=[];selectedAnswers={};currentExam=null;currentMarks=DEFAULT_MARKS;currentNegativeMarks=DEFAULT_NEGATIVE_MARKS;submitted=false;$("timer-wrap").classList.add("hidden");$("next-btn").disabled=false;$("submit-btn").disabled=false;showOnly("home-screen");loadExamSets(false);});
+    $("refresh-btn").addEventListener("click",()=>loadExamSets(true));
+
+    function restoreInterruptedTest() {
+      const saved=safeReadJSON(ACTIVE_TEST_KEY);if(!saved?.examId||!Array.isArray(saved.questions)||!saved.questions.length)return;
+      if(!saved.endsAt||saved.endsAt<=Date.now()){try{localStorage.removeItem(ACTIVE_TEST_KEY);}catch(_){}return;}
+      if(!confirm("à¤†à¤ªà¤•à¤¾ à¤ªà¤¿à¤›à¤²à¤¾ à¤Ÿà¥‡à¤¸à¥à¤Ÿ à¤…à¤§à¥‚à¤°à¤¾ à¤¹à¥ˆà¥¤ à¤•à¥à¤¯à¤¾ à¤‰à¤¸à¥€ à¤Ÿà¥‡à¤¸à¥à¤Ÿ à¤•à¥‹ à¤µà¤¹à¥€à¤‚ à¤¸à¥‡ à¤œà¤¾à¤°à¥€ à¤°à¤–à¤¨à¤¾ à¤šà¤¾à¤¹à¤¤à¥‡ à¤¹à¥ˆà¤‚?"))return;
+      currentExam={id:saved.examId,exam:saved.exam,set:saved.set,duration:parseDurationMinutes(saved.duration)};questions=saved.questions;selectedAnswers=saved.selectedAnswers||{};
+      currentIndex=Math.min(Math.max(Number(saved.currentIndex||0),0),questions.length-1);currentMarks=parseScoreValue(saved.marks,DEFAULT_MARKS);currentNegativeMarks=parseScoreValue(saved.negativeMarks,DEFAULT_NEGATIVE_MARKS);
+      answerKeys=getAnswerCache(saved.examId)||[];if(!answerKeys.length)startAnswerKeyPrefetch(saved.examId,questions.length);submitted=false;
+      $("quiz-title").textContent=`${currentExam.exam}${currentExam.set?" â€” "+currentExam.set:""}`;$("quiz-subtitle").textContent=`à¤¬à¤¿à¤¨à¤¾ à¤¨à¤¾à¤® à¤•à¥‡ à¤Ÿà¥‡à¤¸à¥à¤Ÿ Â· à¤¸à¤¹à¥€: +${currentMarks} Â· à¤—à¤²à¤¤: -${currentNegativeMarks} Â· à¤ªà¤¿à¤›à¤²à¤¾ à¤Ÿà¥‡à¤¸à¥à¤Ÿ à¤œà¤¾à¤°à¥€`;
+      showOnly("quiz-screen");$("timer-wrap").classList.remove("hidden");$("next-btn").disabled=false;$("submit-btn").disabled=false;startTimer(0,Number(saved.endsAt));renderQuestion();activeTestSaveTimer=setInterval(saveActiveTestState,15000);
+    }
+
+    restoreInterruptedTest();
+    loadExamSets();
+    window.addEventListener("pagehide",()=>{if(!$("quiz-screen").classList.contains("hidden"))saveActiveTestState();});
+    document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!$("quiz-screen").classList.contains("hidden")&&testEndsAt){updateTimerFromDeadline();if(secondsLeft<=0&&!submitted)submitTest(true);}});
+    window.addEventListener("pageshow",()=>{if(testEndsAt&&!$("quiz-screen").classList.contains("hidden")){updateTimerFromDeadline();if(secondsLeft<=0&&!submitted)submitTest(true);}});
+  </script>
+</body>
+</html>
+
